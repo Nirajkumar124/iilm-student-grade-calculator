@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IILM University - Student Grade System</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e0ecff, #f8fbff);
+    margin: 0;
+}
+
+.container {
+    width: 85%;
+    margin: 30px auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #1e3a8a;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: white;
+}
+
+h1 {
+    margin: 0;
+    color: #1e3a8a;
+}
+
+.subtitle {
+    color: gray;
+    font-size: 14px;
+}
+
+.card {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #162a6b;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 10px;
+    background: #eef2ff;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+.footer {
+    margin-top: 40px;
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🎓</div>
+        <div>
+            <h1>IILM UNIVERSITY</h1>
+            <div class="subtitle">Professional Student Grade Management System</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Add Student</h3>
+
+        <div class="input-row">
+            <div style="flex:1;">
+                <label>Student Name</label>
+                <input type="text" id="name">
+            </div>
+            <div style="flex:1;">
+                <label>Roll Number</label>
+                <input type="text" id="roll">
+            </div>
+        </div>
+
+        <h4>Subject Marks (Out of 100)</h4>
+
+        <div class="subjects">
+            <div>
+                <label>Theory of Computation</label>
+                <input type="number" id="toc">
+            </div>
+            <div>
+                <label>Compiler</label>
+                <input type="number" id="compiler">
+            </div>
+            <div>
+                <label>Cryptography</label>
+                <input type="number" id="crypto">
+            </div>
+            <div>
+                <label>Campus to Corporate</label>
+                <input type="number" id="c2c">
+            </div>
+            <div>
+                <label>Web Technologies</label>
+                <input type="number" id="web">
+            </div>
+            <div>
+                <label>Aptitude</label>
+                <input type="number" id="aptitude">
+            </div>
+        </div>
+
+        <button onclick="addStudent()">Add Student</button>
+
+        <div class="result" id="result"></div>
+
+        <h3>Student Records</h3>
+        <table id="studentTable">
+            <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Total (600)</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    For any help contact Niraj kumar | Contact Number: 7562930685
+</div>
+
+<script>
+function addStudent() {
+
+    let name = document.getElementById("name").value;
+    let roll = document.getElementById("roll").value;
+
+    let toc = Number(document.getElementById("toc").value);
+    let compiler = Number(document.getElementById("compiler").value);
+    let crypto = Number(document.getElementById("crypto").value);
+    let c2c = Number(document.getElementById("c2c").value);
+    let web = Number(document.getElementById("web").value);
+    let aptitude = Number(document.getElementById("aptitude").value);
+
+    let total = toc + compiler + crypto + c2c + web + aptitude;
+    let percentage = total / 6;
+    let grade = "";
+
+    if (percentage >= 90) grade = "A+";
+    else if (percentage >= 80) grade = "A";
+    else if (percentage >= 70) grade = "B";
+    else if (percentage >= 60) grade = "C";
+    else if (percentage >= 50) grade = "D";
+    else grade = "F";
+
+    document.getElementById("result").innerHTML =
+        "Total: " + total + " / 600 | Percentage: " + percentage.toFixed(2) + "% | Grade: " + grade;
+
+    let table = document.getElementById("studentTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = roll;
+    row.insertCell(2).innerHTML = total;
+    row.insertCell(3).innerHTML = percentage.toFixed(2) + "%";
+    row.insertCell(4).innerHTML = grade;
+}
+</script>
+
+</body>
+</html>
